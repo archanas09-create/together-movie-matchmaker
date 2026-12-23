@@ -14,6 +14,22 @@ export type Database = {
   }
   public: {
     Tables: {
+      catalogue_sync: {
+        Row: {
+          id: boolean
+          last_synced_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          last_synced_at?: string
+        }
+        Update: {
+          id?: boolean
+          last_synced_at?: string
+        }
+        Relationships: []
+      }
       context_tags: {
         Row: {
           id: string
@@ -76,9 +92,11 @@ export type Database = {
           created_at: string
           id: string
           language: string
+          poster_path: string | null
           runtime_minutes: number
           slug: string
           title: string
+          tmdb_id: number | null
           year: number
         }
         ComputedFields: never
@@ -87,9 +105,11 @@ export type Database = {
           created_at?: string
           id?: string
           language: string
+          poster_path?: string | null
           runtime_minutes: number
           slug: string
           title: string
+          tmdb_id?: number | null
           year: number
         }
         Update: {
@@ -97,9 +117,11 @@ export type Database = {
           created_at?: string
           id?: string
           language?: string
+          poster_path?: string | null
           runtime_minutes?: number
           slug?: string
           title?: string
+          tmdb_id?: number | null
           year?: number
         }
         Relationships: []
