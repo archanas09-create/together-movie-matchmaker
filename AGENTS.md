@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Backend
+
+- The backend is the user's own Supabase project, connected through the editor's External Supabase setting; never enable Lovable Cloud here. Why: the user chose their existing project for sign-in and data.
+- Until that connection exists, movie data and the matching rule live in `src/lib/movies.ts`; move the catalogue to the database once connected. Why: no database tools are available before the connection.
