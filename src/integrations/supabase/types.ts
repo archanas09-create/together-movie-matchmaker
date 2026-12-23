@@ -14,7 +14,250 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      context_tags: {
+        Row: {
+          id: string
+          kind: string
+          label: string
+          slug: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          kind: string
+          label: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          id?: string
+          kind?: string
+          label?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      movie_tags: {
+        Row: {
+          movie_id: string
+          tag_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          movie_id: string
+          tag_id: string
+        }
+        Update: {
+          movie_id?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "movie_tags_movie_id_fkey"
+            columns: ["movie_id"]
+            isOneToOne: false
+            referencedRelation: "movies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movie_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "context_tags"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      movies: {
+        Row: {
+          blurb: string
+          created_at: string
+          id: string
+          language: string
+          runtime_minutes: number
+          slug: string
+          title: string
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          blurb?: string
+          created_at?: string
+          id?: string
+          language: string
+          runtime_minutes: number
+          slug: string
+          title: string
+          year: number
+        }
+        Update: {
+          blurb?: string
+          created_at?: string
+          id?: string
+          language?: string
+          runtime_minutes?: number
+          slug?: string
+          title?: string
+          year?: number
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          id: string
+          preferred_language: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          id: string
+          preferred_language?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          preferred_language?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      suggestions: {
+        Row: {
+          created_at: string
+          id: string
+          language: string
+          mood: string
+          movie_id: string
+          score: number
+          time_choice: string
+          user_id: string
+          who: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          language: string
+          mood: string
+          movie_id: string
+          score?: number
+          time_choice: string
+          user_id: string
+          who: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          language?: string
+          mood?: string
+          movie_id?: string
+          score?: number
+          time_choice?: string
+          user_id?: string
+          who?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "suggestions_movie_id_fkey"
+            columns: ["movie_id"]
+            isOneToOne: false
+            referencedRelation: "movies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "suggestions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      votes: {
+        Row: {
+          created_at: string
+          movie_id: string
+          updated_at: string
+          user_id: string
+          value: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          movie_id: string
+          updated_at?: string
+          user_id: string
+          value: number
+        }
+        Update: {
+          created_at?: string
+          movie_id?: string
+          updated_at?: string
+          user_id?: string
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "votes_movie_id_fkey"
+            columns: ["movie_id"]
+            isOneToOne: false
+            referencedRelation: "movies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "votes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      watchlist: {
+        Row: {
+          created_at: string
+          movie_id: string
+          user_id: string
+          watched: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          movie_id: string
+          user_id: string
+          watched?: boolean
+        }
+        Update: {
+          created_at?: string
+          movie_id?: string
+          user_id?: string
+          watched?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "watchlist_movie_id_fkey"
+            columns: ["movie_id"]
+            isOneToOne: false
+            referencedRelation: "movies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "watchlist_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
