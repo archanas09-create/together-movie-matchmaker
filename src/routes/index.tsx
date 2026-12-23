@@ -1,9 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-
-import { ChoiceGroup } from "@/components/choice-group";
-import { LANGUAGE_OPTIONS, MOOD_OPTIONS, TIME_OPTIONS, WHO_OPTIONS } from "@/lib/movies";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,52 +15,23 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [who, setWho] = useState<string | null>(null);
-  const [mood, setMood] = useState<string | null>(null);
-  const [time, setTime] = useState<string | null>(null);
-  const [lang, setLang] = useState<string | null>(null);
-
-  const answered = [who, mood, time, lang].filter(Boolean).length;
-  const search = who && mood && time && lang ? { who, mood, time, lang } : {};
-  const ready = answered === 4;
-
   return (
     <div className="min-h-screen bg-background bg-glow">
-      <main className="mx-auto flex min-h-screen max-w-md flex-col px-5 pb-32 pt-8">
+      <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-12">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">PickFlick</p>
-        <h1 className="mt-4 font-display text-4xl leading-tight text-foreground">
-          What are we watching tonight?
-        </h1>
-        <p className="mt-3 text-base text-muted-foreground">
-          Four quick questions, then a short list that fits.
+        <h1 className="mt-4 font-display text-5xl leading-tight text-foreground">Stop scrolling. Start watching.</h1>
+        <p className="mt-4 text-base text-muted-foreground">
+          Tell us who you're with, your mood, how long you have and which language. We'll hand you a short list that
+          fits, and keep your watchlist for later.
         </p>
-
-        <div className="mt-10 space-y-9">
-          <ChoiceGroup step={1} question="Who are you watching with?" options={WHO_OPTIONS} value={who} onChange={setWho} />
-          <ChoiceGroup step={2} question="What mood are you in?" options={MOOD_OPTIONS} value={mood} onChange={setMood} />
-          <ChoiceGroup step={3} question="How much time do you have?" options={TIME_OPTIONS} value={time} onChange={setTime} />
-          <ChoiceGroup step={4} question="Which language?" options={LANGUAGE_OPTIONS} value={lang} onChange={setLang} />
-        </div>
+        <Link
+          to="/tonight"
+          className="mt-8 flex min-h-12 w-full items-center justify-center rounded-full bg-primary text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+        >
+          Find tonight's movie
+        </Link>
+        <p className="mt-3 text-center text-sm text-muted-foreground">You'll be asked to sign in with your email first.</p>
       </main>
-
-      <div className="fixed inset-x-0 bottom-0 border-t border-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto max-w-md px-5 py-4">
-          <Link
-            to="/picks"
-            search={search}
-            disabled={!ready}
-            aria-disabled={!ready}
-            className={cn(
-              "flex min-h-12 w-full items-center justify-center rounded-full text-base font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring",
-              ready
-                ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                : "bg-muted text-muted-foreground",
-            )}
-          >
-            {ready ? "Show my picks" : `${answered} of 4 answered`}
-          </Link>
-        </div>
-      </div>
     </div>
   );
 }

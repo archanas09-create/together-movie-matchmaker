@@ -32,4 +32,4 @@ use the editor.
 ## Backend
 
 - The backend is the user's own Supabase project, connected through the editor's External Supabase setting; never enable Lovable Cloud here. Why: the user chose their existing project for sign-in and data.
-- Until that connection exists, movie data and the matching rule live in `src/lib/movies.ts`; move the catalogue to the database once connected. Why: no database tools are available before the connection.
+- Movies, tags, votes, watchlist and suggestions are read and written from the browser with the Supabase client under row-level security; the matching rule stays a pure function in `src/lib/movies.ts`. Why: per-user rules are enforced by the database, and the rule stays testable.
