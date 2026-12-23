@@ -48,6 +48,7 @@ export type Movie = {
   who: string[];
   moods: string[];
   blurb: string;
+  posterPath?: string | null;
 };
 
 export type Answers = { who: string; mood: string; time: string; lang: string };

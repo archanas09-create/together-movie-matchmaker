@@ -33,3 +33,4 @@ use the editor.
 
 - The backend is the user's own Supabase project, connected through the editor's External Supabase setting; never enable Lovable Cloud here. Why: the user chose their existing project for sign-in and data.
 - Movies, tags, votes, watchlist and suggestions are read and written from the browser with the Supabase client under row-level security; the matching rule stays a pure function in `src/lib/movies.ts`. Why: per-user rules are enforced by the database, and the rule stays testable.
+- TMDB is reached only from server code (`src/lib/tmdb.server.ts`) through the connector gateway; new movies are written with the admin client after a once-a-day claim in `catalogue_sync`, and poster images load straight from TMDB's image host. Why: the TMDB credential stays off the browser and movies stay read-only for signed-in users.

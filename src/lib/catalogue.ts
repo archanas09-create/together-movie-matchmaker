@@ -9,7 +9,7 @@ export const moviesQuery = queryOptions({
   queryFn: async (): Promise<Movie[]> => {
     const { data, error } = await supabase
       .from("movies")
-      .select("id, title, year, runtime_minutes, language, blurb, movie_tags(context_tags(kind, slug))")
+      .select("id, title, year, runtime_minutes, language, blurb, poster_path, movie_tags(context_tags(kind, slug))")
       .order("title");
     if (error) throw error;
     return data.map((m) => {
@@ -21,6 +21,7 @@ export const moviesQuery = queryOptions({
         runtime: m.runtime_minutes,
         language: m.language,
         blurb: m.blurb,
+        posterPath: m.poster_path,
         who: tags.filter((t) => t.kind === "who").map((t) => t.slug),
         moods: tags.filter((t) => t.kind === "mood").map((t) => t.slug),
       };
@@ -46,6 +47,7 @@ export type WatchlistEntry = {
   runtime: number;
   language: string;
   blurb: string;
+  posterPath: string | null;
 };
 
 export const watchlistQuery = queryOptions({
@@ -53,7 +55,7 @@ export const watchlistQuery = queryOptions({
   queryFn: async (): Promise<WatchlistEntry[]> => {
     const { data, error } = await supabase
       .from("watchlist")
-      .select("movie_id, watched, created_at, movies(title, year, runtime_minutes, language, blurb)")
+      .select("movie_id, watched, created_at, movies(title, year, runtime_minutes, language, blurb, poster_path)")
       .order("created_at", { ascending: false });
     if (error) throw error;
     return data.flatMap((row) =>
@@ -67,6 +69,7 @@ export const watchlistQuery = queryOptions({
               runtime: row.movies.runtime_minutes,
               language: row.movies.language,
               blurb: row.movies.blurb,
+              posterPath: row.movies.poster_path,
             },
           ]
         : [],

@@ -3,6 +3,8 @@ import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react
 import { useEffect } from "react";
 
 import { MovieActions } from "@/components/movie-actions";
+import { Poster } from "@/components/poster";
+import { TrendingRow } from "@/components/trending-row";
 import { supabase } from "@/integrations/supabase/client";
 import { moviesQuery } from "@/lib/catalogue";
 
@@ -126,13 +128,13 @@ function Picks() {
           <ol className="mt-8 space-y-4">
             {picks.map(({ movie, score }, index) => (
               <li key={movie.id} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-2xl border border-border bg-card p-4">
-                <div
-                  aria-hidden="true"
-                  className="poster flex h-28 w-20 shrink-0 items-end rounded-xl p-2 font-display text-2xl text-foreground"
-                  style={{ "--poster-hue": String((index * 47 + 20) % 360) } as React.CSSProperties}
-                >
-                  {movie.title.charAt(0)}
-                </div>
+                <Poster
+                  path={movie.posterPath}
+                  title={movie.title}
+                  hue={(index * 47 + 20) % 360}
+                  eager={index === 0}
+                  className="w-20 shrink-0 self-start"
+                />
                 <div className="min-w-0">
                   {score === 2 ? (
                     <p className="text-xs font-semibold uppercase tracking-wider text-primary">Great match</p>
@@ -148,6 +150,8 @@ function Picks() {
             ))}
           </ol>
         )}
+
+        <TrendingRow />
       </main>
     </>
   );
