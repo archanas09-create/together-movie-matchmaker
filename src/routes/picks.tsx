@@ -26,9 +26,9 @@ export const Route = createFileRoute("/picks")({
   },
   head: () => ({
     meta: [
-      { title: "Your picks — Movie Night" },
+      { title: "Your picks — PickFlick" },
       { name: "description", content: "Movies that fit who you're with, your mood, your time and your language." },
-      { property: "og:title", content: "Your picks — Movie Night" },
+      { property: "og:title", content: "Your picks — PickFlick" },
       { property: "og:description", content: "Movies that fit who you're with, your mood, your time and your language." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Movie Night — find something to watch tonight" },
+      { title: "PickFlick — find something to watch tonight" },
       { name: "description", content: "Answer four quick questions and get movie picks that fit your company, mood, time and language." },
-      { property: "og:title", content: "Movie Night — find something to watch tonight" },
+      { property: "og:title", content: "PickFlick — find something to watch tonight" },
       { property: "og:description", content: "Answer four quick questions and get movie picks that fit your company, mood, time and language." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -32,7 +32,7 @@ function Index() {
   return (
     <div className="min-h-screen bg-background bg-glow">
       <main className="mx-auto flex min-h-screen max-w-md flex-col px-5 pb-32 pt-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Movie Night</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">PickFlick</p>
         <h1 className="mt-4 font-display text-4xl leading-tight text-foreground">
           What are we watching tonight?
         </h1>
